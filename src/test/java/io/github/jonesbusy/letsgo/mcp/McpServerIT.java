@@ -105,9 +105,10 @@ class McpServerIT {
                             .put("params", new JsonObject().put("uri", "skill://nope/SKILL.md")))
                     .withErrorAssert(error -> assertThat(error.code()).isEqualTo(-32602))
                     .send()
-                    .resourcesRead("skill://lets-go-fitness/SKILL.md", r -> assertThat(
-                                    r.contents().get(0).asText().text())
-                            .isEqualTo(new String(skill, java.nio.charset.StandardCharsets.UTF_8)))
+                    .resourcesRead(
+                            "skill://lets-go-fitness/SKILL.md",
+                            r -> assertThat(r.contents().get(0).asText().text())
+                                    .isEqualTo(new String(skill, java.nio.charset.StandardCharsets.UTF_8)))
                     .thenAssertResults();
         }
     }

@@ -1,7 +1,5 @@
 package io.github.jonesbusy.letsgo.mcp;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import java.io.IOException;
@@ -18,6 +16,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Reads the public Gatsby {@code page-data.json} of a club page on letsgofitness.ch. It carries the club directory
@@ -139,15 +139,15 @@ public class LetsGoClient {
         List<ClubInfo> directory = new ArrayList<>();
         for (JsonNode c : result.path("data").path("allStrapiClub").path("nodes")) {
             JsonNode a = c.path("address");
-            String address = (a.path("addressLine1").asText("") + ", "
-                            + a.path("postalCode").asText("") + " "
-                            + a.path("city").asText(""))
+            String address = (a.path("addressLine1").asString("") + ", "
+                            + a.path("postalCode").asString("") + " "
+                            + a.path("city").asString(""))
                     .trim();
             directory.add(new ClubInfo(
-                    c.path("name").asText(),
-                    c.path("deeplink").asText().replace("/", ""),
-                    a.path("city").asText(""),
-                    a.path("stateProvince").asText(""),
+                    c.path("name").asString(),
+                    c.path("deeplink").asString().replace("/", ""),
+                    a.path("city").asString(""),
+                    a.path("stateProvince").asString(""),
                     address));
         }
         if (!result.path("data").has("allStrapiClub")
@@ -158,9 +158,9 @@ public class LetsGoClient {
         for (JsonNode e : result.path("serverData").path("planning").path("events")) {
             try {
                 Event event = new Event(
-                        e.path("title").asText(e.path("name").asText("")).trim(),
-                        parseTime(e.path("start").asText()),
-                        parseTime(e.path("end").asText()),
+                        e.path("title").asString(e.path("name").asString("")).trim(),
+                        parseTime(e.path("start").asString()),
+                        parseTime(e.path("end").asString()),
                         e.path("bookable").asInt(0) == 1);
                 if (!event.title().isEmpty() && !events.contains(event)) {
                     events.add(event);
@@ -171,7 +171,7 @@ public class LetsGoClient {
         }
         List<Nearby> nearby = new ArrayList<>();
         for (JsonNode n : result.path("serverData").path("nearbyClubs")) {
-            String slug = n.path("deeplink").asText("").replace("/", "");
+            String slug = n.path("deeplink").asString("").replace("/", "");
             if (!slug.isEmpty() && n.path("clubDistance").isNumber()) {
                 nearby.add(new Nearby(slug, n.path("clubDistance").asDouble()));
             }

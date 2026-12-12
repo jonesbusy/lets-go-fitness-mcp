@@ -3,7 +3,6 @@ package io.github.jonesbusy.letsgo.mcp;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.quarkiverse.mcp.server.ToolCallException;
 import java.time.Clock;
 import java.time.Duration;
@@ -15,6 +14,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Fixtures were captured on Saturday 2026-12-12: they publish Monday 2026-12-07 to Saturday 2026-12-19
@@ -277,10 +277,7 @@ class LetsGoToolsTest {
 
     @Test
     void malformedAndDuplicateEventsAreSkipped() {
-        site.override(
-                "nyon",
-                200,
-                """
+        site.override("nyon", 200, """
                 {"result":{"serverData":{"planning":{"events":[
                   {"start":"2026-12-15 09:00:00","end":"2026-12-15 10:00:00","title":"YOGA","bookable":1},
                   {"start":"2026-12-15 09:00:00","end":"2026-12-15 10:00:00","title":"YOGA","bookable":1},
