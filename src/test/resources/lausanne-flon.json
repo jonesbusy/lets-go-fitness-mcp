@@ -8,7 +8,6 @@
       "locale": "fr",
       "deeplink": "le-locle/",
       "virtuagymId": "82584",
-      "phone": "032 931 75 08",
       "address": {
        "addressLine1": "Rue Henry-Grandjean 1",
        "addressLine2": "",
@@ -23,7 +22,6 @@
       "locale": "fr",
       "deeplink": "neuchatel-terreaux/",
       "virtuagymId": "82598",
-      "phone": "032 721 28 13",
       "address": {
        "addressLine1": "Rue des Terreaux 2",
        "addressLine2": "",
@@ -38,7 +36,6 @@
       "locale": "fr",
       "deeplink": "nyon/",
       "virtuagymId": "82618",
-      "phone": "022 361 16 94",
       "address": {
        "addressLine1": "Ch. des Saules  2a",
        "addressLine2": "",
@@ -53,7 +50,6 @@
       "locale": "fr",
       "deeplink": "rolle/",
       "virtuagymId": "82534",
-      "phone": "021 825 57 61",
       "address": {
        "addressLine1": "Rte. de la Vallée 9b",
        "addressLine2": "",
@@ -68,7 +64,6 @@
       "locale": "fr",
       "deeplink": "ecublens/",
       "virtuagymId": "82579",
-      "phone": "021 691 00 01",
       "address": {
        "addressLine1": "Ch. du Croset 9",
        "addressLine2": "",
@@ -83,7 +78,6 @@
       "locale": "fr",
       "deeplink": "yverdon-remparts/",
       "virtuagymId": "82600",
-      "phone": "024 425 99 70",
       "address": {
        "addressLine1": "Rue des Remparts 10",
        "addressLine2": "",
@@ -98,7 +92,6 @@
       "locale": "fr",
       "deeplink": "crissier/",
       "virtuagymId": "82531",
-      "phone": "021 701 47 07",
       "address": {
        "addressLine1": "Rue de Morges 17",
        "addressLine2": "",
@@ -113,7 +106,6 @@
       "locale": "fr",
       "deeplink": "la-croix/",
       "virtuagymId": "82530",
-      "phone": "021 792 14 00",
       "address": {
        "addressLine1": "Rte. des Monts-de-Lavaux 324",
        "addressLine2": "",
@@ -128,7 +120,6 @@
       "locale": "fr",
       "deeplink": "morat-murten/",
       "virtuagymId": "82619",
-      "phone": "026 670 39 05",
       "address": {
        "addressLine1": "Löwenberg 54",
        "addressLine2": "",
@@ -143,7 +134,6 @@
       "locale": "fr",
       "deeplink": "lausanne-saint-francois/",
       "virtuagymId": "82563",
-      "phone": "021 323 30 30",
       "address": {
        "addressLine1": "Pl. St-François 1",
        "addressLine2": "",
@@ -158,7 +148,6 @@
       "locale": "fr",
       "deeplink": "cortaillod/",
       "virtuagymId": "82578",
-      "phone": "032 852 00 06",
       "address": {
        "addressLine1": "Rte. de l'Areuse 8",
        "addressLine2": "",
@@ -173,7 +162,6 @@
       "locale": "fr",
       "deeplink": "bulle-verdel/",
       "virtuagymId": "82533",
-      "phone": "026 912 62 69",
       "address": {
        "addressLine1": "Rte. du Verdel 22",
        "addressLine2": "",
@@ -188,7 +176,6 @@
       "locale": "fr",
       "deeplink": "lausen/",
       "virtuagymId": "82582",
-      "phone": "061 923 25 23",
       "address": {
        "addressLine1": "Ergolzstrasse  52",
        "addressLine2": "",
@@ -203,7 +190,6 @@
       "locale": "fr",
       "deeplink": "etoy/",
       "virtuagymId": "82574",
-      "phone": "021 683 09 08",
       "address": {
        "addressLine1": "Rte. Suisse 8",
        "addressLine2": "",
@@ -218,7 +204,6 @@
       "locale": "fr",
       "deeplink": "le-mont/",
       "virtuagymId": "82526",
-      "phone": "021 653 27 07",
       "address": {
        "addressLine1": "Chemin de Budron D",
        "addressLine2": "",
@@ -233,7 +218,6 @@
       "locale": "fr",
       "deeplink": "geneve-champel/",
       "virtuagymId": "82609",
-      "phone": "022 347 81 86",
       "address": {
        "addressLine1": "Avenue De Miremont 11",
        "addressLine2": "",
@@ -248,7 +232,6 @@
       "locale": "fr",
       "deeplink": "bienne-gurzelen/",
       "virtuagymId": "82566",
-      "phone": "032 342 31 31",
       "address": {
        "addressLine1": "Rue de la Gurzelen 31",
        "addressLine2": "",
@@ -263,7 +246,6 @@
       "locale": "fr",
       "deeplink": "lausanne-grancy/",
       "virtuagymId": "82568",
-      "phone": "021 624 21 00",
       "address": {
        "addressLine1": "Blvd. de Grancy 14",
        "addressLine2": "",
@@ -278,7 +260,6 @@
       "locale": "fr",
       "deeplink": "plan-les-ouates/",
       "virtuagymId": "82626",
-      "phone": "022 347 81 88",
       "address": {
        "addressLine1": "Route de la Galaise 32",
        "addressLine2": "",
@@ -293,7 +274,6 @@
       "locale": "fr",
       "deeplink": "lausanne-la-borde/",
       "virtuagymId": "82478",
-      "phone": "021 648 17 00",
       "address": {
        "addressLine1": "Rue de la Borde 30bis",
        "addressLine2": "",
@@ -308,7 +288,6 @@
       "locale": "fr",
       "deeplink": "bern-lady/",
       "virtuagymId": "82627",
-      "phone": "031 382 23 24",
       "address": {
        "addressLine1": "Schwarztorstrasse 87",
        "addressLine2": "",
@@ -323,7 +302,6 @@
       "locale": "fr",
       "deeplink": "lutry/",
       "virtuagymId": "82481",
-      "phone": "021 792 14 04",
       "address": {
        "addressLine1": "Rte. de Lavaux 109",
        "addressLine2": "",
@@ -338,7 +316,6 @@
       "locale": "fr",
       "deeplink": "villeneuve/",
       "virtuagymId": "82529",
-      "phone": "021 968 10 80",
       "address": {
        "addressLine1": "Ch. de la Confrérie ",
        "addressLine2": "",
@@ -353,7 +330,6 @@
       "locale": "fr",
       "deeplink": "lausanne-falaises/",
       "virtuagymId": "82602",
-      "phone": "021 311 25 35",
       "address": {
        "addressLine1": "Chemin des Falaises 2",
        "addressLine2": "",
@@ -368,7 +344,6 @@
       "locale": "fr",
       "deeplink": "etang/",
       "virtuagymId": "82569",
-      "phone": "022 796 52 84",
       "address": {
        "addressLine1": "Avenue de l'Etang 67",
        "addressLine2": "",
@@ -383,7 +358,6 @@
       "locale": "fr",
       "deeplink": "neuchatel-maladiere/",
       "virtuagymId": "82479",
-      "phone": "032 724 18 58",
       "address": {
        "addressLine1": "Rue de la Pierre-à-Mazel 10",
        "addressLine2": "",
@@ -398,7 +372,6 @@
       "locale": "fr",
       "deeplink": "bienne-tissot-arena/",
       "virtuagymId": "82576",
-      "phone": "032 313 20 05",
       "address": {
        "addressLine1": "Blvd. des Sports 20",
        "addressLine2": "",
@@ -413,7 +386,6 @@
       "locale": "fr",
       "deeplink": "romont/",
       "virtuagymId": "82591",
-      "phone": "026 652 81 50",
       "address": {
        "addressLine1": "Av. de Massonnens 3",
        "addressLine2": "",
@@ -428,7 +400,6 @@
       "locale": "fr",
       "deeplink": "morges/",
       "virtuagymId": "82573",
-      "phone": "021 803 03 30",
       "address": {
        "addressLine1": "Promenade de Castellane 6",
        "addressLine2": "",
@@ -443,7 +414,6 @@
       "locale": "fr",
       "deeplink": "conthey/",
       "virtuagymId": "82613",
-      "phone": "027 345 50 14",
       "address": {
        "addressLine1": "Route Cantonale 6",
        "addressLine2": "",
@@ -458,7 +428,6 @@
       "locale": "fr",
       "deeplink": "kaiseraugst/",
       "virtuagymId": "82580",
-      "phone": "061 811 49 49",
       "address": {
        "addressLine1": "Junkholzweg 1",
        "addressLine2": "",
@@ -473,7 +442,6 @@
       "locale": "fr",
       "deeplink": "geneve-eaux-vives/",
       "virtuagymId": "82611",
-      "phone": "022 786 99 80",
       "address": {
        "addressLine1": "Rue des Eaux-Vives 15",
        "addressLine2": "",
@@ -488,7 +456,6 @@
       "locale": "fr",
       "deeplink": "preverenges/",
       "virtuagymId": "82614",
-      "phone": "021 802 19 29",
       "address": {
        "addressLine1": "Ch. du Vuasset 2",
        "addressLine2": "",
@@ -503,7 +470,6 @@
       "locale": "fr",
       "deeplink": "versoix/",
       "virtuagymId": "82617",
-      "phone": "022 755 23 81",
       "address": {
        "addressLine1": "Ch. Jean-Baptiste Vandelle 8A",
        "addressLine2": "",
@@ -518,7 +484,6 @@
       "locale": "fr",
       "deeplink": "yverdon-pecheurs/",
       "virtuagymId": "82485",
-      "phone": "024 425 20 29",
       "address": {
        "addressLine1": "Rue des Pêcheurs 8b",
        "addressLine2": "",
@@ -533,7 +498,6 @@
       "locale": "fr",
       "deeplink": "zurich-limmattalstrasse/",
       "virtuagymId": "82624",
-      "phone": "043 818 49 49",
       "address": {
        "addressLine1": "Limmattalstrasse 400",
        "addressLine2": "",
@@ -548,7 +512,6 @@
       "locale": "fr",
       "deeplink": "geneve-nations/",
       "virtuagymId": "82606",
-      "phone": "022 733 43 23",
       "address": {
        "addressLine1": "Chemin de la Voie-Creuse 16",
        "addressLine2": "",
@@ -563,7 +526,6 @@
       "locale": "fr",
       "deeplink": "cernier/",
       "virtuagymId": "82587",
-      "phone": "032 853 49 80",
       "address": {
        "addressLine1": "Rue Comble Emine 1",
        "addressLine2": "",
@@ -578,7 +540,6 @@
       "locale": "fr",
       "deeplink": "basel-freie-strasse/",
       "virtuagymId": "82604",
-      "phone": "061 501 17 30",
       "address": {
        "addressLine1": "Freie Strasse 36 ",
        "addressLine2": "",
@@ -593,7 +554,6 @@
       "locale": "fr",
       "deeplink": "bern-city/",
       "virtuagymId": "82625",
-      "phone": "031 382 26 66",
       "address": {
        "addressLine1": "Effingerstrasse 12",
        "addressLine2": "",
@@ -608,7 +568,6 @@
       "locale": "fr",
       "deeplink": "montreux/",
       "virtuagymId": "82484",
-      "phone": "021 963 88 00",
       "address": {
        "addressLine1": "Grand-Rue 42",
        "addressLine2": "",
@@ -623,7 +582,6 @@
       "locale": "fr",
       "deeplink": "gelterkinden/",
       "virtuagymId": "82583",
-      "phone": "061 981 51 61",
       "address": {
        "addressLine1": "Sissacherstrasse 20",
        "addressLine2": "",
@@ -638,7 +596,6 @@
       "locale": "fr",
       "deeplink": "uster/",
       "virtuagymId": "82622",
-      "phone": "044 905 87 87",
       "address": {
        "addressLine1": "Schulweg 9",
        "addressLine2": "",
@@ -653,7 +610,6 @@
       "locale": "fr",
       "deeplink": "porrentruy/",
       "virtuagymId": "82588",
-      "phone": "032 467 11 15",
       "address": {
        "addressLine1": "Faubourg St-Germain 2",
        "addressLine2": "",
@@ -668,7 +624,6 @@
       "locale": "fr",
       "deeplink": "gland/",
       "virtuagymId": "82612",
-      "phone": "022 364 31 45",
       "address": {
        "addressLine1": "Z.I. En Fontenailles  ",
        "addressLine2": "",
@@ -683,7 +638,6 @@
       "locale": "fr",
       "deeplink": "lausanne-flon/",
       "virtuagymId": "82532",
-      "phone": "021 555 30 90",
       "address": {
        "addressLine1": "Voie du Chariot 4/6",
        "addressLine2": "",
@@ -698,7 +652,6 @@
       "locale": "fr",
       "deeplink": "meyrin/",
       "virtuagymId": "82590",
-      "phone": "022 777 72 84",
       "address": {
        "addressLine1": "Rte. de Meyrin 214",
        "addressLine2": "",
@@ -713,7 +666,6 @@
       "locale": "fr",
       "deeplink": "sion-industrie/",
       "virtuagymId": "82567",
-      "phone": "027 321 11 01",
       "address": {
        "addressLine1": "Rue de l'Industrie 16",
        "addressLine2": "",
@@ -728,7 +680,6 @@
       "locale": "fr",
       "deeplink": "payerne/",
       "virtuagymId": "82599",
-      "phone": "026 660 67 66",
       "address": {
        "addressLine1": "Z.I. La Palaz 3A",
        "addressLine2": "",
@@ -743,7 +694,6 @@
       "locale": "fr",
       "deeplink": "malley/",
       "virtuagymId": "82615",
-      "phone": "021 624 58 30",
       "address": {
        "addressLine1": "Chemin du Viaduc 1",
        "addressLine2": "",
@@ -758,7 +708,6 @@
       "locale": "fr",
       "deeplink": "lyssach/",
       "virtuagymId": "82621",
-      "phone": "034 445 23 33",
       "address": {
        "addressLine1": "Kernenriedstrasse 1",
        "addressLine2": "",
@@ -773,7 +722,6 @@
       "locale": "fr",
       "deeplink": "oftringen/",
       "virtuagymId": "82620",
-      "phone": "062 797 62 24",
       "address": {
        "addressLine1": "Campingweg 13",
        "addressLine2": "",
@@ -788,7 +736,6 @@
       "locale": "fr",
       "deeplink": "chaux-de-fonds-eplatures/",
       "virtuagymId": "82581",
-      "phone": "032 926 67 77",
       "address": {
        "addressLine1": "Blvd. des Eplatures 19",
        "addressLine2": "",
@@ -803,7 +750,6 @@
       "locale": "fr",
       "deeplink": "chaux-de-fonds-pod/",
       "virtuagymId": "82586",
-      "phone": "032 913 50 12",
       "address": {
        "addressLine1": "Av. Léopold-Robert 79",
        "addressLine2": "",
@@ -818,7 +764,6 @@
       "locale": "fr",
       "deeplink": "martigny/",
       "virtuagymId": "82565",
-      "phone": "027 722 76 70",
       "address": {
        "addressLine1": "Rue Simplon 148",
        "addressLine2": "",
@@ -833,7 +778,6 @@
       "locale": "fr",
       "deeplink": "sion-grand-champsec/",
       "virtuagymId": "82605",
-      "phone": "027 203 07 68",
       "address": {
        "addressLine1": "Av. du Grand-Champsec 12",
        "addressLine2": "",
@@ -848,7 +792,6 @@
       "locale": "fr",
       "deeplink": "villars-sur-glane/",
       "virtuagymId": "82560",
-      "phone": "026 402 10 21",
       "address": {
        "addressLine1": "Rue du Centre 4-6",
        "addressLine2": "",
@@ -863,7 +806,6 @@
       "locale": "fr",
       "deeplink": "saxon/",
       "virtuagymId": "82610",
-      "phone": "021 313 41 61",
       "address": {
        "addressLine1": "Route d'Ecône 119",
        "addressLine2": "",
@@ -878,7 +820,6 @@
       "locale": "fr",
       "deeplink": "bulle-trois-trefles/",
       "virtuagymId": "82480",
-      "phone": "026 919 50 00",
       "address": {
        "addressLine1": "Rue des Trois Trèfles 3",
        "addressLine2": "",
@@ -893,7 +834,6 @@
       "locale": "fr",
       "deeplink": "geneve-cygnes",
       "virtuagymId": "103498",
-      "phone": "+41 (0)22 731 23 40",
       "address": {
        "addressLine1": "Rue de Lausanne",
        "addressLine2": "20 bis",
@@ -908,7 +848,6 @@
       "locale": "fr",
       "deeplink": "granges-paccot/",
       "virtuagymId": "82603",
-      "phone": "026 566 70 22",
       "address": {
        "addressLine1": "Rte d’Englisberg 15C",
        "addressLine2": "",
@@ -923,7 +862,6 @@
       "locale": "fr",
       "deeplink": "bern-wankdorf/",
       "virtuagymId": "82570",
-      "phone": "031 348 73 81",
       "address": {
        "addressLine1": "Papiermühlestrasse 83",
        "addressLine2": "",
@@ -938,7 +876,6 @@
       "locale": "fr",
       "deeplink": "epalinges/",
       "virtuagymId": "82482",
-      "phone": "021 652 97 61",
       "address": {
        "addressLine1": "Ch. des Croisettes 9-11 ",
        "addressLine2": "",
@@ -953,7 +890,6 @@
       "locale": "fr",
       "deeplink": "dubendorf/",
       "virtuagymId": "82585",
-      "phone": "043 819 10 89",
       "address": {
        "addressLine1": "Ringstrasse 14",
        "addressLine2": "",
@@ -968,7 +904,6 @@
       "locale": "fr",
       "deeplink": "echallens/",
       "virtuagymId": "82601",
-      "phone": "021 881 58 03",
       "address": {
        "addressLine1": "Rue des Champs 5",
        "addressLine2": "",
@@ -983,7 +918,6 @@
       "locale": "fr",
       "deeplink": "collombey/",
       "virtuagymId": "82564",
-      "phone": "024 472 35 35",
       "address": {
        "addressLine1": "Ch. des Fossaux 9",
        "addressLine2": "",
@@ -2020,7 +1954,24 @@
     "start": 1796598000,
     "end": 1797721199,
     "fetchedAt": "2026-12-12T11:59:14.496Z"
-   }
+   },
+   "nearbyClubs": [
+    {
+     "name": "Lausanne (St-François)",
+     "deeplink": "lausanne-saint-francois/",
+     "clubDistance": 0.188
+    },
+    {
+     "name": "Lausanne (Grancy)",
+     "deeplink": "lausanne-grancy/",
+     "clubDistance": 0.636
+    },
+    {
+     "name": "Lausanne (Borde)",
+     "deeplink": "lausanne-la-borde/",
+     "clubDistance": 1.13
+    }
+   ]
   }
  }
 }

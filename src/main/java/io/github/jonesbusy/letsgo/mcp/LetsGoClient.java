@@ -35,7 +35,10 @@ public class LetsGoClient {
 
     record Event(String title, LocalDateTime start, LocalDateTime end, boolean bookable) {}
 
-    record ClubPage(List<ClubInfo> directory, List<Event> events) {}
+    /** A club the site lists as near this one, with its distance in km. */
+    record Nearby(String slug, double distanceKm) {}
+
+    record ClubPage(List<ClubInfo> directory, List<Event> events, List<Nearby> nearby) {}
 
     static final int MAX_BODY_BYTES = 8 * 1024 * 1024;
     private static final List<String> DIRECTORY_SLUGS = List.of(DIRECTORY_SLUG, "nyon");
@@ -166,7 +169,14 @@ public class LetsGoClient {
                 // Skip a malformed event rather than failing the whole schedule.
             }
         }
-        return new ClubPage(directory, events);
+        List<Nearby> nearby = new ArrayList<>();
+        for (JsonNode n : result.path("serverData").path("nearbyClubs")) {
+            String slug = n.path("deeplink").asText("").replace("/", "");
+            if (!slug.isEmpty() && n.path("clubDistance").isNumber()) {
+                nearby.add(new Nearby(slug, n.path("clubDistance").asDouble()));
+            }
+        }
+        return new ClubPage(directory, events, nearby);
     }
 
     private static LocalDateTime parseTime(String s) {

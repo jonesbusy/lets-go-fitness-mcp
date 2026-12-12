@@ -27,7 +27,7 @@ Key features:
 - **Read-only.** Every tool is annotated `readOnlyHint`. The server only reads public pages and holds no credentials.
 - **Structured output.** Every tool publishes an output schema and returns `structuredContent`.
 - **Forgiving input.** Club names are matched without regard to case or accents. Days can be a date, `today`, `tomorrow` or a weekday name in English, French or German.
-- **Few tools.** There are two, because every tool description costs the agent context on every turn.
+- **Few tools.** There are three, because every tool description costs the agent context on every turn.
 
 ## Disclaimer
 
@@ -41,6 +41,7 @@ The server reads data that the public website already serves to every visitor. I
 |---|---|
 | `list_clubs` | The clubs (name, slug, city, canton, address, page URL). `query` filters on name, city or slug. |
 | `list_courses` | The classes of one `club`, sorted by start time, each with title, date, weekday, start, end and whether it is bookable. `day` is optional. |
+| `find_course` | Where a `course` takes place. `course` is an enum (`ZUMBA`, `BODYPUMP`, `PILATES`, ...) built from the site's course catalog; club titles are mapped to it whatever their spelling (`BODY PUMP HEAVY` is `BODYPUMP`). It: searches `club` and the nearby clubs the site lists for it (usually three), optionally on one `day`. Returns the matching clubs nearest first, with their distance in km and the classes. |
 
 `club` accepts a club name, a city or a slug (`Préverenges`, `nyon`, `lausanne-flon`). If a value matches several clubs, the tool returns an error that lists the candidate slugs. Use `list_clubs` to browse them.
 
@@ -56,6 +57,10 @@ The server reads data that the public website already serves to every visitor. I
 The server answers for the **current week and up to one week ahead** only. Earlier or later dates are refused with an explanatory error. Classes recur weekly, so a day that the club has not published yet is derived from the same weekday of the current week. The result then carries a `note` that says so.
 
 Failures come back as tool errors (`isError: true`) with an actionable message: unknown or ambiguous club, invalid or out-of-range day, or website unreachable.
+
+### Skill
+
+The server also ships an [Agent Skill](https://agentskills.io/) that tells the agent which tool to pick and how to read the results. It is served with the MCP [Skills extension](https://modelcontextprotocol.io/extensions/skills/overview) (`io.modelcontextprotocol/skills`, SEP-2640): the server advertises the extension in its capabilities, answers `skills/list` and `skills/get` (with the SHA-256 digest and size of the file), and serves the file as the resource `skill://lets-go-fitness/SKILL.md`. Clients without Skills support still see it as an ordinary resource. The source is [`src/main/resources/skills/lets-go-fitness/SKILL.md`](src/main/resources/skills/lets-go-fitness/SKILL.md).
 
 ## Getting started
 
@@ -159,7 +164,7 @@ mvn spotless:apply   # format Java and sort the POM: run after every edit
 mvn verify           # unit tests, runner jar, stdio integration test, format check
 ```
 
-The tests need no network and no container. They run against page-data captured from three clubs (Préverenges, Nyon and Lausanne Flon) and served by a local HTTP server. `LetsGoToolsTest` covers club resolution, days, the one-week window, the recurring fallback, upstream failures, odd data and caching. `McpServerIT` runs the packaged jar over stdio.
+The tests need no network and no container. They run against page-data captured from Préverenges, Nyon and Lausanne Flon (plus the schedule of Morges, a club near Préverenges) and served by a local HTTP server. `LetsGoToolsTest` covers club resolution, days, the one-week window, the recurring fallback, upstream failures, odd data and caching. `McpServerIT` runs the packaged jar over stdio.
 
 Renovate keeps dependencies and GitHub Actions up to date. See [AGENTS.md](AGENTS.md) for the contribution rules.
 

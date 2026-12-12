@@ -1,0 +1,444 @@
+{
+ "result": {
+  "serverData": {
+   "planning": {
+    "events": [
+     {
+      "start": "2026-12-07 09:15:00",
+      "end": "2026-12-07 10:15:00",
+      "activity_id": 502880,
+      "club_id": 82573,
+      "name": null,
+      "title": "BODYBALANCE",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-07 12:15:00",
+      "end": "2026-12-07 13:15:00",
+      "activity_id": 502892,
+      "club_id": 82573,
+      "name": null,
+      "title": "GO FURY™",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-07 18:15:00",
+      "end": "2026-12-07 19:15:00",
+      "activity_id": 502883,
+      "club_id": 82573,
+      "name": null,
+      "title": "BODYPUMP",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-07 19:15:00",
+      "end": "2026-12-07 20:15:00",
+      "activity_id": 502880,
+      "club_id": 82573,
+      "name": null,
+      "title": "BODYBALANCE",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-08 09:15:00",
+      "end": "2026-12-08 10:15:00",
+      "activity_id": 514221,
+      "club_id": 82573,
+      "name": null,
+      "title": "CONDITIONING",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-08 12:15:00",
+      "end": "2026-12-08 13:15:00",
+      "activity_id": 502880,
+      "club_id": 82573,
+      "name": null,
+      "title": "BODYBALANCE",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-08 18:15:00",
+      "end": "2026-12-08 19:15:00",
+      "activity_id": 502889,
+      "club_id": 82573,
+      "name": null,
+      "title": "CROSS TRAINING",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-08 19:15:00",
+      "end": "2026-12-08 20:00:00",
+      "activity_id": 502910,
+      "club_id": 82573,
+      "name": null,
+      "title": "SPINNING",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-09 09:15:00",
+      "end": "2026-12-09 10:15:00",
+      "activity_id": 502904,
+      "club_id": 82573,
+      "name": null,
+      "title": "PILATES",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-09 12:15:00",
+      "end": "2026-12-09 12:45:00",
+      "activity_id": 540702,
+      "club_id": 82573,
+      "name": null,
+      "title": "GO FAST™",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-09 18:15:00",
+      "end": "2026-12-09 19:15:00",
+      "activity_id": 502883,
+      "club_id": 82573,
+      "name": null,
+      "title": "BODYPUMP",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-09 19:15:00",
+      "end": "2026-12-09 20:00:00",
+      "activity_id": 687318,
+      "club_id": 82573,
+      "name": null,
+      "title": "Cross COMBAT",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-10 09:15:00",
+      "end": "2026-12-10 10:00:00",
+      "activity_id": 502910,
+      "club_id": 82573,
+      "name": null,
+      "title": "SPINNING",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-10 12:15:00",
+      "end": "2026-12-10 13:15:00",
+      "activity_id": 502883,
+      "club_id": 82573,
+      "name": null,
+      "title": "BODYPUMP",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-14 09:15:00",
+      "end": "2026-12-14 10:15:00",
+      "activity_id": 502880,
+      "club_id": 82573,
+      "name": null,
+      "title": "BODYBALANCE",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-17 12:15:00",
+      "end": "2026-12-17 13:15:00",
+      "activity_id": 502883,
+      "club_id": 82573,
+      "name": null,
+      "title": "BODYPUMP",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-10 18:15:00",
+      "end": "2026-12-10 19:15:00",
+      "activity_id": 502892,
+      "club_id": 82573,
+      "name": null,
+      "title": "GO FURY™",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-10 19:15:00",
+      "end": "2026-12-10 20:15:00",
+      "activity_id": 502917,
+      "club_id": 82573,
+      "name": null,
+      "title": "YOGA",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-16 12:15:00",
+      "end": "2026-12-16 12:45:00",
+      "activity_id": 540702,
+      "club_id": 82573,
+      "name": null,
+      "title": "GO FAST™",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-16 18:15:00",
+      "end": "2026-12-16 19:15:00",
+      "activity_id": 502883,
+      "club_id": 82573,
+      "name": null,
+      "title": "BODYPUMP",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-15 19:15:00",
+      "end": "2026-12-15 20:00:00",
+      "activity_id": 502910,
+      "club_id": 82573,
+      "name": null,
+      "title": "SPINNING",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-17 18:15:00",
+      "end": "2026-12-17 19:15:00",
+      "activity_id": 502892,
+      "club_id": 82573,
+      "name": null,
+      "title": "GO FURY™",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-11 09:15:00",
+      "end": "2026-12-11 10:00:00",
+      "activity_id": 387,
+      "club_id": 82573,
+      "name": null,
+      "title": "Bootcamp",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-14 12:15:00",
+      "end": "2026-12-14 13:15:00",
+      "activity_id": 502892,
+      "club_id": 82573,
+      "name": null,
+      "title": "GO FURY™",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-14 18:15:00",
+      "end": "2026-12-14 19:15:00",
+      "activity_id": 502883,
+      "club_id": 82573,
+      "name": null,
+      "title": "BODYPUMP",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-15 18:15:00",
+      "end": "2026-12-15 19:15:00",
+      "activity_id": 502889,
+      "club_id": 82573,
+      "name": null,
+      "title": "CROSS TRAINING",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-11 12:15:00",
+      "end": "2026-12-11 13:00:00",
+      "activity_id": 502910,
+      "club_id": 82573,
+      "name": null,
+      "title": "SPINNING",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-11 18:00:00",
+      "end": "2026-12-11 19:00:00",
+      "activity_id": 502889,
+      "club_id": 82573,
+      "name": null,
+      "title": "CROSS TRAINING",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-14 19:15:00",
+      "end": "2026-12-14 20:15:00",
+      "activity_id": 502880,
+      "club_id": 82573,
+      "name": null,
+      "title": "BODYBALANCE",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-15 12:15:00",
+      "end": "2026-12-15 13:15:00",
+      "activity_id": 502880,
+      "club_id": 82573,
+      "name": null,
+      "title": "BODYBALANCE",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-17 19:15:00",
+      "end": "2026-12-17 20:15:00",
+      "activity_id": 502917,
+      "club_id": 82573,
+      "name": null,
+      "title": "YOGA",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-18 12:15:00",
+      "end": "2026-12-18 13:00:00",
+      "activity_id": 502910,
+      "club_id": 82573,
+      "name": null,
+      "title": "SPINNING",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-18 09:15:00",
+      "end": "2026-12-18 10:00:00",
+      "activity_id": 387,
+      "club_id": 82573,
+      "name": null,
+      "title": "Bootcamp",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-18 18:00:00",
+      "end": "2026-12-18 19:00:00",
+      "activity_id": 502889,
+      "club_id": 82573,
+      "name": null,
+      "title": "CROSS TRAINING",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-15 09:15:00",
+      "end": "2026-12-15 10:15:00",
+      "activity_id": 514221,
+      "club_id": 82573,
+      "name": null,
+      "title": "CONDITIONING",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-16 09:15:00",
+      "end": "2026-12-16 10:15:00",
+      "activity_id": 502904,
+      "club_id": 82573,
+      "name": null,
+      "title": "PILATES",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-16 19:15:00",
+      "end": "2026-12-16 20:00:00",
+      "activity_id": 687318,
+      "club_id": 82573,
+      "name": null,
+      "title": "Cross COMBAT",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-17 09:15:00",
+      "end": "2026-12-17 10:00:00",
+      "activity_id": 502910,
+      "club_id": 82573,
+      "name": null,
+      "title": "SPINNING",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-12 10:00:00",
+      "end": "2026-12-12 11:00:00",
+      "activity_id": 502885,
+      "club_id": 82573,
+      "name": null,
+      "title": "BODYSTEP",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-19 10:00:00",
+      "end": "2026-12-19 11:00:00",
+      "activity_id": 502885,
+      "club_id": 82573,
+      "name": null,
+      "title": "BODYSTEP",
+      "bookable": 1
+     },
+     {
+      "start": "2026-12-13 10:00:00",
+      "end": "2026-12-13 11:00:00",
+      "activity_id": 502883,
+      "club_id": 82573,
+      "name": null,
+      "title": "BODYPUMP",
+      "bookable": 1
+     }
+    ],
+    "status": "available",
+    "days": [
+     {
+      "value": "2026-12-07",
+      "label": "lun. 7 déc.",
+      "mobileLabel": "lun. 7",
+      "monthDay": "7 déc."
+     },
+     {
+      "value": "2026-12-08",
+      "label": "mar. 8 déc.",
+      "mobileLabel": "mar. 8",
+      "monthDay": "8 déc."
+     },
+     {
+      "value": "2026-12-09",
+      "label": "mer. 9 déc.",
+      "mobileLabel": "mer. 9",
+      "monthDay": "9 déc."
+     },
+     {
+      "value": "2026-12-10",
+      "label": "jeu. 10 déc.",
+      "mobileLabel": "jeu. 10",
+      "monthDay": "10 déc."
+     },
+     {
+      "value": "2026-12-11",
+      "label": "ven. 11 déc.",
+      "mobileLabel": "ven. 11",
+      "monthDay": "11 déc."
+     },
+     {
+      "value": "2026-12-12",
+      "label": "sam. 12 déc.",
+      "mobileLabel": "sam. 12",
+      "monthDay": "12 déc."
+     },
+     {
+      "value": "2026-12-13",
+      "label": "dim. 13 déc.",
+      "mobileLabel": "dim. 13",
+      "monthDay": "13 déc."
+     }
+    ],
+    "start": 1796598000,
+    "end": 1797721199,
+    "fetchedAt": "2026-12-12T12:26:49.597Z"
+   },
+   "nearbyClubs": [
+    {
+     "name": "Préverenges",
+     "deeplink": "preverenges/",
+     "clubDistance": 1.804
+    },
+    {
+     "name": "Ecublens",
+     "deeplink": "ecublens/",
+     "clubDistance": 5.847
+    },
+    {
+     "name": "Crissier",
+     "deeplink": "crissier/",
+     "clubDistance": 6.883
+    }
+   ]
+  }
+ }
+}

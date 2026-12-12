@@ -15,7 +15,9 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -90,43 +92,141 @@ public class LetsGoTools {
         return call(() -> {
             ClubInfo info = resolve(club);
             LocalDate date = parseDay(day);
-            ClubPage page = client.fetch(info.slug());
-            List<Event> events = page.events();
-            String note = null;
-            List<Event> selected;
-            if (date == null) {
-                selected = events;
-            } else if (events.isEmpty()) {
-                selected = List.of();
-            } else if (date.isAfter(lastPublished(events))) {
-                // Not published yet: classes recur weekly, so reuse the same weekday of the current week.
-                LocalDate monday = weekStart(LocalDate.now(clock));
-                selected = events.stream()
-                        .filter(e -> !e.start().toLocalDate().isBefore(monday)
-                                && !e.start().toLocalDate().isAfter(monday.plusDays(6))
-                                && e.start().getDayOfWeek() == date.getDayOfWeek())
-                        .map(e -> new Event(
-                                e.title(),
-                                date.atTime(e.start().toLocalTime()),
-                                date.atTime(e.end().toLocalTime()),
-                                e.bookable()))
-                        .toList();
-                note = "Not published yet: derived from the recurring weekly schedule (same weekday this week).";
-            } else {
-                selected = events.stream()
-                        .filter(e -> e.start().toLocalDate().equals(date))
-                        .toList();
-            }
-            List<Results.Course> courses = selected.stream()
-                    .sorted(Comparator.comparing(Event::start))
-                    .map(LetsGoTools::toCourse)
-                    .toList();
+            List<Event> events = client.fetch(info.slug()).events();
+            Selection s = select(events, date);
+            List<Results.Course> courses = toCourses(s.events());
+            String note = s.note();
             if (courses.isEmpty() && note == null) {
                 note = events.isEmpty() ? "The club published no classes." : "No class on that day.";
             }
             return new Results.Courses(
                     toClub(info), date == null ? null : date.toString(), courses.size(), courses, note);
         });
+    }
+
+    @Tool(
+            name = "find_course",
+            description = "Find where a group class takes place: searches a Lets Go Fitness club and its nearby"
+                    + " clubs (as listed by the site, with distance in km), optionally on one day."
+                    + " Returns the clubs having the class, nearest first.",
+            annotations = @Annotations(readOnlyHint = true, openWorldHint = true),
+            structuredContent = true)
+    public Results.CourseSearch findCourse(
+            @ToolArg(description = "Starting club name, city or slug, e.g. 'Préverenges'.") String club,
+            @ToolArg(
+                            description =
+                                    "Course type, e.g. ZUMBA. Club titles are matched to it whatever their spelling"
+                                            + " ('BODY PUMP HEAVY' is BODYPUMP, 'Power Yoga' is YOGA).")
+                    CourseType course,
+            @ToolArg(
+                            description = "Day: yyyy-MM-dd, 'today', 'tomorrow' or a weekday name (that weekday of the"
+                                    + " current Mon-Sun week). Max one week ahead. Omit for every published day.",
+                            required = false)
+                    String day) {
+        return call(() -> {
+            if (course == null) {
+                throw new ToolCallException("'course' is required, e.g. ZUMBA.");
+            }
+            ClubInfo origin = resolve(club);
+            LocalDate date = parseDay(day);
+            ClubPage originPage = client.fetch(origin.slug());
+            Map<String, ClubInfo> bySlug = new HashMap<>();
+            client.clubs().forEach(c -> bySlug.put(c.slug(), c));
+            List<String> searched = new ArrayList<>();
+            List<String> failed = new ArrayList<>();
+            List<String> derived = new ArrayList<>();
+            List<Results.ClubMatch> matches = new ArrayList<>();
+            List<LetsGoClient.Nearby> targets = new ArrayList<>();
+            targets.add(new LetsGoClient.Nearby(origin.slug(), 0));
+            targets.addAll(originPage.nearby());
+            for (LetsGoClient.Nearby target : targets) {
+                if (searched.contains(target.slug())) {
+                    continue;
+                }
+                searched.add(target.slug());
+                List<Event> events;
+                try {
+                    events = target.slug().equals(origin.slug())
+                            ? originPage.events()
+                            : client.fetch(target.slug()).events();
+                } catch (RuntimeException e) {
+                    failed.add(target.slug());
+                    continue;
+                }
+                Selection s = select(events, date);
+                List<Results.Course> courses = toCourses(s.events().stream()
+                        .filter(e -> CourseType.of(e.title()).orElse(null) == course)
+                        .toList());
+                if (!courses.isEmpty()) {
+                    if (s.note() != null) {
+                        derived.add(target.slug());
+                    }
+                    ClubInfo info =
+                            bySlug.getOrDefault(target.slug(), new ClubInfo(target.slug(), target.slug(), "", "", ""));
+                    matches.add(new Results.ClubMatch(toClub(info), target.distanceKm(), courses));
+                }
+            }
+            matches.sort(Comparator.comparingDouble(Results.ClubMatch::distanceKm));
+            List<String> notes = new ArrayList<>();
+            if (!failed.isEmpty()) {
+                notes.add("Could not read: " + String.join(", ", failed) + ".");
+            }
+            if (!derived.isEmpty()) {
+                notes.add("Not published yet for " + String.join(", ", derived)
+                        + ": derived from the recurring weekly schedule.");
+            }
+            if (matches.isEmpty()) {
+                notes.add("No " + course + " class found" + (date == null ? "" : " on " + date)
+                        + " in these clubs. Try another day or club.");
+            }
+            return new Results.CourseSearch(
+                    course.name(),
+                    date == null ? null : date.toString(),
+                    searched,
+                    matches.size(),
+                    matches,
+                    notes.isEmpty() ? null : String.join(" ", notes));
+        });
+    }
+
+    private record Selection(List<Event> events, String note) {}
+
+    /** Events of a day (or all when {@code date} is null), deriving unpublished days from the current week. */
+    private Selection select(List<Event> events, LocalDate date) {
+        if (date == null) {
+            return new Selection(events, null);
+        }
+        String note = null;
+        List<Event> selected;
+        if (events.isEmpty()) {
+            selected = List.of();
+        } else if (date.isAfter(lastPublished(events))) {
+            // Not published yet: classes recur weekly, so reuse the same weekday of the current week.
+            LocalDate monday = weekStart(LocalDate.now(clock));
+            selected = events.stream()
+                    .filter(e -> !e.start().toLocalDate().isBefore(monday)
+                            && !e.start().toLocalDate().isAfter(monday.plusDays(6))
+                            && e.start().getDayOfWeek() == date.getDayOfWeek())
+                    .map(e -> new Event(
+                            e.title(),
+                            date.atTime(e.start().toLocalTime()),
+                            date.atTime(e.end().toLocalTime()),
+                            e.bookable()))
+                    .toList();
+            note = "Not published yet: derived from the recurring weekly schedule (same weekday this week).";
+        } else {
+            selected = events.stream()
+                    .filter(e -> e.start().toLocalDate().equals(date))
+                    .toList();
+        }
+        return new Selection(selected, note);
+    }
+
+    private static List<Results.Course> toCourses(List<Event> events) {
+        return events.stream()
+                .sorted(Comparator.comparing(Event::start))
+                .map(LetsGoTools::toCourse)
+                .toList();
     }
 
     private static LocalDate lastPublished(List<Event> events) {

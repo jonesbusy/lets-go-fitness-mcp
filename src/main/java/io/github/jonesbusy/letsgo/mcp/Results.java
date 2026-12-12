@@ -37,4 +37,22 @@ public final class Results {
             int count,
             List<Course> courses,
             @JsonPropertyDescription("Why the list may be empty or partial") String note) {}
+
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    public record ClubMatch(
+            Club club,
+            @JsonPropertyDescription("Distance from the requested club in km, 0 for the club itself") double distanceKm,
+            List<Course> courses) {}
+
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    public record CourseSearch(
+            @JsonPropertyDescription("Requested course type") String course,
+            @JsonPropertyDescription("Requested day, yyyy-MM-dd; absent when all published days are searched")
+                    String date,
+            @JsonPropertyDescription("Slugs of the clubs searched: the requested club then its nearby clubs")
+                    List<String> searched,
+            int count,
+            @JsonPropertyDescription("Clubs having the course, nearest first") List<ClubMatch> matches,
+            @JsonPropertyDescription("Clubs that could not be read, or why the result is derived or empty")
+                    String note) {}
 }

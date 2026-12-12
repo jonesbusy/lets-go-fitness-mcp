@@ -11,6 +11,8 @@ Package `io.github.jonesbusy.letsgo.mcp`:
 | `LetsGoTools.java` | `@Tool` methods (`list_clubs`, `list_courses`), club resolution, day parsing, error mapping to `ToolCallException` |
 | `LetsGoClient.java` | Fetches and parses `/page-data/fr/club/<slug>/page-data.json` (club directory + `serverData.planning.events`) |
 | `Results.java` | Records returned as structured content (the output schema) |
+| `CourseType.java` | Course enum for `find_course` and the mapping of club schedule titles to it |
+| `SkillsExtension.java` | MCP Skills extension (`skills/list`, `skills/get`, `skill://` resource) serving `src/main/resources/skills/lets-go-fitness/SKILL.md` |
 | `src/test/.../LocalSite.java` | Local HTTP server serving `src/test/resources/preverenges-page-data.json` |
 
 ## Build and test
@@ -30,7 +32,7 @@ Days: only the current Mon-Sun week up to today+7 is answered; weekday names mea
 - Read-only tools only (`readOnlyHint`, `openWorldHint`), structured output, `snake_case` names, few tools.
 - stdout is the MCP protocol: never write to `System.out`.  `Main` forces UTF-8 on stdout (POSIX locales otherwise turn accents into `?`): keep it.
 - The data source is an undocumented public Gatsby JSON. Never add credentials. Keep requests minimal (the directory is cached per process).
-- Keep `README.md` and `quarkus.mcp.server.server-info.instructions` in sync with the tools.
+- Keep `README.md`, `quarkus.mcp.server.server-info.instructions` and the skill's `SKILL.md` in sync with the tools.
 - Java 21 runtime (`maven.compiler.release`). Commits use author `Valentin Delaye <jonesbusy@users.noreply.github.com>`.
 
 ## CI and release

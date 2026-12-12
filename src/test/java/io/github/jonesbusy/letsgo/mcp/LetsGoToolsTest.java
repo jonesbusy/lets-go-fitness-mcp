@@ -315,6 +315,90 @@ class LetsGoToolsTest {
         assertThat(r.note()).contains("No class");
     }
 
+    // ---- find_course: Préverenges' nearby clubs are Morges (1.804 km), Ecublens and Crissier (no fixture: 404)
+
+    @Test
+    void findsTheCourseInTheClubAndItsNearbyClubsNearestFirst() {
+        // Pilates: Préverenges on Mondays and Thursdays, Morges on Wednesdays.
+        Results.CourseSearch r = tools.findCourse("Préverenges", CourseType.PILATES, "2026-12-16");
+        assertThat(r.date()).isEqualTo("2026-12-16");
+        assertThat(r.searched()).containsExactly("preverenges", "morges", "ecublens", "crissier");
+        assertThat(r.matches()).extracting(m -> m.club().slug()).containsExactly("morges");
+        assertThat(r.matches().get(0).courses())
+                .extracting(Results.Course::start)
+                .containsExactly("09:15");
+        assertThat(tools.findCourse("preverenges", CourseType.PILATES, null).matches())
+                .extracting(m -> m.club().slug())
+                .containsExactly("preverenges", "morges");
+        assertThat(r.matches()).extracting(Results.ClubMatch::distanceKm).isSorted();
+        assertThat(r.matches())
+                .allSatisfy(m -> assertThat(m.courses()).isNotEmpty().allSatisfy(c -> {
+                    assertThat(c.title()).containsIgnoringCase("pilates");
+                    assertThat(c.date()).isEqualTo("2026-12-16");
+                }));
+        assertThat(r.note()).contains("Could not read").contains("ecublens").contains("crissier");
+    }
+
+    @Test
+    void nearbyClubIsReportedWithItsDistanceAndDirectoryDetails() {
+        Results.CourseSearch r = tools.findCourse("preverenges", CourseType.CONDITIONING, null);
+        assertThat(r.matches()).singleElement().satisfies(m -> {
+            assertThat(m.club().slug()).isEqualTo("morges");
+            assertThat(m.club().name()).isEqualTo("Morges");
+            assertThat(m.distanceKm()).isEqualTo(1.804);
+        });
+    }
+
+    @Test
+    void courseMatchIgnoresTheClubSpelling() {
+        // Préverenges spells 'CROSS COMBAT', Morges 'Cross COMBAT'.
+        Results.CourseSearch r = tools.findCourse("preverenges", CourseType.CROSS_COMBAT, null);
+        assertThat(r.matches()).extracting(m -> m.club().slug()).containsExactly("preverenges", "morges");
+    }
+
+    @ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({
+        "BODY PUMP HEAVY, BODYPUMP",
+        "Chrismas Bodypump, BODYPUMP",
+        "BODYPOSTURAL, BODY_POSTURAL",
+        "KICK BOXING, KICKBOXING",
+        "Go Rox, GOROX",
+        "HYROX Training, HYROX",
+        "HIIT BOXING, HIIT_BOXING",
+        "HIIT, HIIT",
+        "BODYSTEP, BODYSTEP",
+        "STEP RENFO, STEP",
+        "GO FURY™, GO_FURY",
+        "SH'BAM, SHBAM",
+        "MOBILITÉ, MOBILITY",
+        "Power Yoga, YOGA",
+        "RPM VIRTUAL, RPM",
+        "PUMP, PUMP"
+    })
+    void scheduleTitlesMapToACourseType(String title, CourseType expected) {
+        assertThat(CourseType.of(title)).contains(expected);
+    }
+
+    @Test
+    void unknownTitlesHaveNoCourseType() {
+        assertThat(CourseType.of("APÉRO DE NOËL")).isEmpty();
+        assertThat(CourseType.of("Bootcamp")).isEmpty();
+    }
+
+    @Test
+    void noMatchExplainsItself() {
+        Results.CourseSearch r = tools.findCourse("preverenges", CourseType.AQUAGYM, "tomorrow");
+        assertThat(r.count()).isZero();
+        assertThat(r.note()).contains("No AQUAGYM class found on 2026-12-13");
+    }
+
+    @Test
+    void courseIsRequired() {
+        assertThatThrownBy(() -> tools.findCourse("preverenges", null, null))
+                .isInstanceOf(ToolCallException.class)
+                .hasMessageContaining("'course' is required");
+    }
+
     // ---- caching
 
     @Test

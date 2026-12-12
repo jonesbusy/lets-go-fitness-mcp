@@ -10,12 +10,13 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Serves captured page-data fixtures per club slug (preverenges, nyon, lausanne-flon). Other slugs answer 404.
+ * Serves captured page-data fixtures per club slug (preverenges, nyon, lausanne-flon, and morges with its schedule
+ * and nearby clubs only). Other slugs answer 404.
  * Tests can override a slug with a fixed status and body.
  */
 final class LocalSite implements AutoCloseable {
 
-    static final List<String> SLUGS = List.of("preverenges", "nyon", "lausanne-flon");
+    static final List<String> SLUGS = List.of("preverenges", "nyon", "lausanne-flon", "morges");
 
     record Canned(int status, String body) {}
 
