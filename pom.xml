@@ -47,7 +47,7 @@
     <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
     <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
     <quarkus.platform.version>4.0.2</quarkus.platform.version>
-    <quarkus-mcp-server.version>3.0.0.Alpha1</quarkus-mcp-server.version>
+    <quarkus-mcp-server.version>3.0.0.Beta1</quarkus-mcp-server.version>
     <assertj.version>3.27.7</assertj.version>
 
     <compiler-plugin.version>3.16.0</compiler-plugin.version>
